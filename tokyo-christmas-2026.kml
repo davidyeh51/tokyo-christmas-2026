@@ -67,6 +67,12 @@
     <Placemark><name>⑥ 🍽️ 迴轉壽司トリトン（18:00 晚餐）</name><styleUrl>#food</styleUrl>
       <description>Solamachi 6F。北海道人氣迴轉壽司約 4.2★，兒童椅 OK。排隊名店，建議 17:30 前取號。</description>
       <Point><coordinates>139.8107,35.7101,0</coordinates></Point></Placemark>
+    <Placemark><name>👗 順路｜Honeys 淺草ROX店</name><styleUrl>#shop</styleUrl>
+      <description>ELLE 推薦日系品牌（日系甜美・平價）。浅草ROX・3G 1F。Day 2 離開淺草前順看，不特地去。</description>
+      <Point><coordinates>139.7925,35.7127,0</coordinates></Point></Placemark>
+    <Placemark><name>👗 順路｜Kastane 東京ソラマチ</name><styleUrl>#shop</styleUrl>
+      <description>ELLE 推薦日系品牌（復古混搭）。ソラマチ 2F 9 番地。Day 2 15:45 寗寗在 2F 買龍貓時同層順看。</description>
+      <Point><coordinates>139.8104,35.7102,0</coordinates></Point></Placemark>
   </Folder>
 
   <Folder>
@@ -80,6 +86,9 @@
     <Placemark><name>③  阿美橫丁（15:00-17:00）</name><styleUrl>#shop</styleUrl>
       <description>藥妝補貨：松本清、OS Drug。</description>
       <Point><coordinates>139.7745,35.7085,0</coordinates></Point></Placemark>
+    <Placemark><name>👗 順路｜Honeys 上野ABAB店</name><styleUrl>#shop</styleUrl>
+      <description>ELLE 推薦日系品牌。アブアブ赤札堂 4F（上野 4-8-4）。Day 3 阿美橫丁一帶順看。</description>
+      <Point><coordinates>139.7737,35.7082,0</coordinates></Point></Placemark>
     <Placemark><name>④  ヤマシロヤ 玩具店（15:00-17:00）</name><styleUrl>#shop</styleUrl>
       <description>五層樓玩具店，上野站對面。</description>
       <Point><coordinates>139.7766,35.7124,0</coordinates></Point></Placemark>
@@ -139,6 +148,12 @@
     <Placemark><name>④  UNIQLO TOKYO 銀座（15:30 全家會合）</name><styleUrl>#shop</styleUrl>
       <description>全球最大 UNIQLO 四層樓。幼兒服飾主採購點（80-110cm）、HEATTECH 童裝。取代原阿卡將行程。</description>
       <Point><coordinates>139.7654,35.6754,0</coordinates></Point></Placemark>
+    <Placemark><name>👗 順路｜PLST TOKYO（UNIQLO TOKYO 4F）</name><styleUrl>#shop</styleUrl>
+      <description>ELLE 推薦日系品牌（UNIQLO 同集團，都會極簡通勤）。Day 5 逛 UNIQLO TOKYO 直接上 4F。</description>
+      <Point><coordinates>139.7654,35.6756,0</coordinates></Point></Placemark>
+    <Placemark><name>👗 順路｜Honeys 銀座インズ店</name><styleUrl>#shop</styleUrl>
+      <description>ELLE 推薦日系品牌。銀座インズ1 1F（銀座西 3-1），UNIQLO TOKYO 對面；位置約略。Day 5 16:30 往銀座站時順看。</description>
+      <Point><coordinates>139.7643,35.6745,0</coordinates></Point></Placemark>
     <Placemark><name>④👩 伊東屋 銀座（媽媽 15:00-16:30）</name><styleUrl>#shop</styleUrl>
       <description>12 層樓文具天堂。手帳、鋼筆、信紙、包裝紙。樓層窄，建議媽媽單獨逛。</description>
       <Point><coordinates>139.7688,35.6738,0</coordinates></Point></Placemark>
