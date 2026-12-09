@@ -52,7 +52,16 @@
     <Placemark><name>①  淺草寺 + 仲見世通（09:00-10:30）</name><styleUrl>#sight</styleUrl>
       <description>推車 OK，早晨人少，雷門拍全家福。上野搭銀座線 5 分鐘直達。</description>
       <Point><coordinates>139.7967,35.7148,0</coordinates></Point></Placemark>
-    <Placemark><name>②  墨田水族館（14:00-15:45）</name><styleUrl>#sight</styleUrl>
+    <Placemark><name>①-a 🚶 SUMIDA RIVER WALK（10:15-10:45）</name><styleUrl>#sight</styleUrl>
+      <description>東武鐵橋旁步道，從淺草走過隅田川，正前方是晴空塔。7:00-22:00 開放，推車 OK。雨天放棄。</description>
+      <Point><coordinates>139.8007,35.7107,0</coordinates></Point></Placemark>
+    <Placemark><name>①-b 東京 MIZUMACHI（10:45-12:30 散步＋午餐）</name><styleUrl>#food</styleUrl>
+      <description>高架橋下的咖啡店、麵包店，沿北十間川走到晴空塔。店家營業時間各自不同。雨天放棄。</description>
+      <Point><coordinates>139.8050,35.7105,0</coordinates></Point></Placemark>
+    <Placemark><name>①-c 東京 Solamachi（12:30-14:00 慢逛＋推車午睡）</name><styleUrl>#shop</styleUrl>
+      <description>室內恆溫、哺乳室每層有。2F Kastane。</description>
+      <Point><coordinates>139.8104,35.7104,0</coordinates></Point></Placemark>
+    <Placemark><name>②  墨田水族館（14:00-15:30，可選）</name><styleUrl>#sight</styleUrl>
       <description>晴空塔 5-6F。推車 OK／哺乳室在 Solamachi 內／室內恆溫。</description>
       <Point><coordinates>139.8110,35.7100,0</coordinates></Point></Placemark>
     <Placemark><name>③ 🧸 橡子共和國 晴空塔店（15:45-16:10 寗寗購物）</name><styleUrl>#shop</styleUrl>
@@ -76,7 +85,7 @@
   </Folder>
 
   <Folder>
-    <name>Day 3｜12/15（二）上野 × 神宮外苑</name>
+    <name>Day 3｜12/15（二）上野 × 御徒町</name>
     <Placemark><name>①  上野動物園（09:30-11:15）</name><styleUrl>#sight</styleUrl>
       <description>開園即入場看貓熊。推車 OK／哺乳室 OK／幼兒免費。</description>
       <Point><coordinates>139.7714,35.7166,0</coordinates></Point></Placemark>
@@ -92,12 +101,9 @@
     <Placemark><name>④  ヤマシロヤ 玩具店（15:00-17:00）</name><styleUrl>#shop</styleUrl>
       <description>五層樓玩具店，上野站對面。</description>
       <Point><coordinates>139.7766,35.7124,0</coordinates></Point></Placemark>
-    <Placemark><name>⑤ 🎄 東京聖誕市集 in 明治神宮外苑（17:30-19:30）</name><styleUrl>#market</styleUrl>
-      <description>聖德紀念繪畫館前廣場。全東京最大德式市集，14m 聖誕金字塔。⚠️ 需事先購票（2026/11/19 開賣）。信濃町站步行 8 分鐘。</description>
-      <Point><coordinates>139.7175,35.6788,0</coordinates></Point></Placemark>
-    <Placemark><name>　　信濃町站（轉乘點）</name><styleUrl>#transit</styleUrl>
-      <description>上野搭 JR 約 25 分鐘，出站步行 8 分鐘到市集會場。</description>
-      <Point><coordinates>139.7204,35.6805,0</coordinates></Point></Placemark>
+    <Placemark><name>⑤ 🛍️ 多慶屋 御徒町（16:45-18:15）</name><styleUrl>#shop</styleUrl>
+      <description>紫色大樓，藥妝、零食、伴手禮、家電一站買齊；退稅手續費店家吸收。阿美橫丁往南步行約 5 分。（神宮外苑今年沒辦聖誕市集，已刪）</description>
+      <Point><coordinates>139.7768,35.7058,0</coordinates></Point></Placemark>
   </Folder>
 
   <Folder>

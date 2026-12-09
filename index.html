@@ -124,6 +124,23 @@ section:last-of-type{padding-bottom:40px}
 @media(min-width:560px){.pack-grid{grid-template-columns:1fr 1fr}}
 .reset{font:inherit;font-size:.8rem;font-weight:700;border:var(--bw) solid var(--ink);border-radius:999px;background:#fff;padding:3px 12px;cursor:pointer;color:var(--ink)}
 
+/* ---------- 天氣・雨備・同步 ---------- */
+.wx{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 12px}
+.wx div{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:6px 2px;text-align:center;font-size:.72rem;line-height:1.3}
+.wx div b{display:block;font-size:1.1rem}
+.wx div.rain{background:var(--water-l)}
+.wx-note{font-size:.78rem;opacity:.75;margin:-6px 0 12px}
+.raincard{margin-top:14px;background:var(--water-l);border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:10px 12px;font-size:.88rem}
+.raincard b.h{display:block;font-size:.95rem;margin-bottom:2px}
+.raincard ol{padding-left:18px;margin-top:4px}
+.raincard li{margin:3px 0}
+.sync{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--green-l);border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:8px 12px;margin-bottom:12px;font-size:.88rem}
+.sync.need,.sync.bad{background:var(--yellow-l)}
+.sync.err{background:var(--coral-l)}
+.sync input{font:inherit;border:var(--bw) solid var(--ink);border-radius:999px;padding:3px 12px;width:150px;background:#fff;color:var(--ink)}
+.sync button{font:inherit;font-weight:700;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--yellow);padding:3px 12px;cursor:pointer;color:var(--ink)}
+.sync .lnk{background:none;border:none;text-decoration:underline;font-weight:400;padding:0;font-size:.8rem}
+
 /* ---------- 住宿 ---------- */
 .hotel-top{display:flex;gap:12px;align-items:center}
 .hotel-top svg{width:84px;height:auto;flex:0 0 auto}
@@ -328,9 +345,18 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
 <!-- ============ 每日行程 ============ -->
 <section id="days" class="wrap">
   <div class="h-sec"><span class="dot"></span><h2>每日行程</h2></div>
+  <div class="wx" aria-label="天氣預報">
+    <div>12/13<b>☁️</b>40%</div>
+    <div class="rain">12/14<b>🌧️</b>90%</div>
+    <div>12/15<b>⛅</b>40%</div>
+    <div>12/16<b>☀️</b>30%</div>
+    <div class="rain">12/17<b>🌧️</b>80%</div>
+    <div>12/18<b>⛅</b>40%</div>
+  </div>
+  <p class="wx-note">降雨機率：<a href="https://tenki.jp/forecast/3/16/4410/13106/10days.html" target="_blank" rel="noopener">tenki.jp 台東區</a> 12/9 發表。<b>Day 2、Day 5 有雨</b>，各日下方有 ☔ 雨備；出發前一天再看一次。</p>
   <div class="daytabs" id="daytabs" role="tablist" aria-label="選擇日期"></div>
   <div class="daypanel" id="daypanel" role="tabpanel"></div>
-  <p class="muted" style="margin-top:10px">● 珊瑚色＝必去　● 黃色＝用餐　● 水色＝休息。各景點的地圖連結、退稅、購物與市集細節在 <a href="guide.html">攻略 →</a></p>
+  <p class="muted" style="margin-top:10px">● 珊瑚色＝必去　● 黃色＝用餐　● 水色＝休息；水色「可選」標籤＝看寗寗狀況決定。各景點的地圖連結、退稅、購物與市集細節在 <a href="guide.html">攻略 →</a></p>
 </section>
 
 <!-- ============ 住宿 ============ -->
@@ -369,7 +395,8 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
 <!-- ============ 待辦 ============ -->
 <section id="todo" class="wrap">
   <div class="h-sec"><span class="dot y"></span><h2>待辦清單</h2></div>
-  <p class="muted" style="margin-bottom:10px">打勾會記在這支手機上。預約類請在期限前完成。</p>
+  <div class="sync" id="sync" aria-live="polite"></div>
+  <p class="muted" style="margin-bottom:10px">打勾存在雲端，爸爸、媽媽兩支手機看到同一份。預約類請在期限前完成。</p>
 
   <div class="card">
     <div class="cl-head"><h3>📞 訂位與預約</h3><span class="prog" data-prog="todo">0/0</span></div>
@@ -377,7 +404,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
       <li><label><input type="checkbox" data-k="t-bassinet"><span>長榮客服：申請 <b>bassinet 嬰兒搖籃座位＋嬰兒餐</b>（去回兩段都要，旺季名額有限）</span></label></li>
       <li><label><input type="checkbox" data-k="t-cot"><span>飯店 Email：確認<b>嬰兒床（baby cot）</b></span></label></li>
       <li><label><input type="checkbox" data-k="t-cafe1894"><span>Café 1894：官網搶訂 12/16 下午茶 <span class="tag coral due">11/16 00:00</span></span></label></li>
-      <li><label><input type="checkbox" data-k="t-gaien"><span>神宮外苑東京聖誕市集：買 12/15 入場券 <span class="tag coral due">11/19 開賣</span></span></label></li>
+      <li><label><input type="checkbox" data-k="t-shiba-kkday"><span>KKday：買 12/16 <b>芝公園聖誕市集</b>門票 <span class="tag coral due">預售送馬克杯</span></span></label></li>
       <li><label><input type="checkbox" data-k="t-jojoen"><span>敘敘苑上野不忍口店：預約 12/15 午餐，備註兒童椅</span></label></li>
       <li><label><input type="checkbox" data-k="t-valextra"><span>Valextra：官網來店予約 12/17 13:30 銀座三越 1F，指定款式請店家留貨</span></label></li>
       <li><label><input type="checkbox" data-k="t-pokemon"><span>姪兒寶可夢視訊：約好 12/13 台灣 13:45（備案 18:15），請他先給清單、預算與 LINE</span></label></li>
@@ -396,7 +423,8 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
   <div class="card water">
     <div class="cl-head"><h3>🗓️ 出發前一週（12/6）</h3><span class="prog" data-prog="pre1">0/0</span></div>
     <ul class="cl" data-list="pre1">
-      <li><label><input type="checkbox" data-k="p-market"><span>確認晴空塔／外苑／芝公園／六本木市集的實際日期與時間</span></label></li>
+      <li><label><input type="checkbox" data-k="p-market"><span>確認晴空塔／芝公園／六本木市集的實際日期與時間</span></label></li>
+      <li><label><input type="checkbox" data-k="p-weather"><span>12/12 晚上看 tenki.jp 預報，決定 Day 2、Day 5 走原案還是雨備</span></label></li>
       <li><label><input type="checkbox" data-k="p-shops"><span>確認晴空塔橡子共和國、Disney Store 12/14 營業時間與免稅</span></label></li>
       <li><label><input type="checkbox" data-k="p-rest"><span>各餐廳 Google Maps 營業時間最終確認（黑船亭、トリトン、根室花まる、煉瓦亭）</span></label></li>
       <li><label><input type="checkbox" data-k="p-card"><span>信用卡額度多留 10%（退稅新制先付含稅全額）；問銀行海外手續費</span></label></li>
@@ -414,7 +442,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
       <li><label><input type="checkbox" data-k="d-suica"><span>爸爸的實體 Suica 放錢包外層（別夾手機殼）</span></label></li>
       <li><label><input type="checkbox" data-k="d-charge"><span>手機、行動電源充滿；相機記憶卡清空</span></label></li>
       <li><label><input type="checkbox" data-k="d-milk"><span>寗寗機上：奶、水、點心、濕紙巾、備用衣、安撫玩具放隨身包</span></label></li>
-      <li><label><input type="checkbox" data-k="d-stroller"><span>推車登機（長榮可到登機門），嬰兒背帶隨身</span></label></li>
+      <li><label><input type="checkbox" data-k="d-stroller"><span>推車登機（長榮可到登機門），嬰兒背帶隨身；<b>推車雨罩</b>、折傘兩把</span></label></li>
       <li><label><input type="checkbox" data-k="d-car"><span>車子：油加滿、停車場預約確認信、寗寗安全座椅</span></label></li>
       <li><label><input type="checkbox" data-k="d-home"><span>家裡：瓦斯、電源、垃圾、鑰匙交代</span></label></li>
     </ul>
@@ -524,28 +552,34 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
          b:{who:'👩👧 媽媽＋寗寗',title:'飯店午睡',note:'清晨 4:30 起床，下午補眠晚上才不鬧'}},
         {t:'16:15–17:15',title:'業務超市＋便利商店採購',note:'副食品、牛奶、水果、隔日早餐',chips:['walk:飯店旁']},
         {t:'17:30',title:'晚餐：黑船亭（洋食老舖）',note:'開店就入座避排隊；牛肉燴飯、高麗菜捲軟嫩可分食',chips:['walk:3 分'],type:'meal'}
-      ]},
-    { d:'Day 2｜12/14（一）', tab:'12/14', sub:'淺草・晴空塔', title:'淺草 × 晴空塔：早上逛寺，下午水族館、寗寗買玩具，傍晚市集點燈',
-      lede:'上野動物園週一休園，改走淺草晴空塔線。室內比例高，不怕冷。',
+      ],
+      rain:{fc:'降雨 40%，影響小',plan:['寶可夢中心從日本橋站 B2 直通，不用出站','業務超市、黑船亭都在飯店旁，撐傘 3 分鐘']}},
+    { d:'Day 2｜12/14（一）', tab:'12/14', sub:'淺草・隅田川・晴空塔', title:'淺草 → 走 SUMIDA RIVER WALK 過河 → 東京 MIZUMACHI → Solamachi，傍晚市集點燈',
+      lede:'一路往東走，不走回頭路：早上淺草寺，步行過隅田川，Mizumachi 吃午餐，下午整段待在晴空塔室內。上野動物園週一休園。',
       items:[
-        {t:'09:00–10:30',title:'淺草寺＋仲見世通',note:'早晨人少，雷門拍全家福；推車 OK。👗 順路：淺草 ROX 1F Honeys',chips:['ginza:5 分'],must:true},
-        {t:'11:00–13:30',title:'午餐＋午休',note:'淺草簡食，或回飯店午睡再出門',chips:['ginza:5 分'],type:'rest'},
-        {t:'14:00–15:45',title:'墨田水族館（晴空塔 5–6F）',note:'室內恆溫、推車 OK、哺乳室在 Solamachi',chips:['asakusa:淺草→押上 3 分']},
-        {t:'15:45–16:30',title:'寗寗購物：2F 橡子共和國 → 3F Disney Store',note:'龍貓＋玩具總動員，同棟零車程；戰利品放推車籃。👗 媽媽同層順看 2F Kastane',chips:['walk:同棟'],must:true},
+        {t:'09:00–10:15',title:'淺草寺＋仲見世通',note:'早晨人少，雷門拍全家福；推車 OK。👗 順路：淺草 ROX 1F Honeys',chips:['ginza:上野→淺草 5 分'],must:true},
+        {t:'10:15–10:45',title:'SUMIDA RIVER WALK 過隅田川',note:'東武鐵橋旁的步道，腳下看得到河，正前方就是晴空塔；7:00–22:00 開放，推車 OK',chips:['walk:約 10 分'],must:true},
+        {t:'10:45–12:30',title:'東京 MIZUMACHI：散步＋午餐',note:'高架橋下的咖啡店、麵包店一路排開，沿北十間川走到晴空塔；店家營業時間各自不同',chips:['walk:沿河']},
+        {t:'12:30–14:00',title:'東京 Solamachi 慢逛＋推車午睡',note:'室內恆溫；哺乳室每層有。👗 2F Kastane',chips:['walk:Mizumachi 直走'],must:true},
+        {t:'14:00–15:30',title:'墨田水族館（晴空塔 5–6F）',note:'寗寗有精神再進去；累了就跳過，在 Solamachi 多休息',chips:['walk:同棟'],opt:true},
+        {t:'15:45–16:30',title:'寗寗購物：2F 橡子共和國 → 3F Disney Store',note:'龍貓＋玩具總動員，同棟零車程；戰利品放推車籃',chips:['walk:同棟'],must:true},
         {t:'16:30–18:00',title:'晴空塔聖誕市集＋點燈',note:'Sky Arena 4F；17:30 塔身聖誕點燈。17:15 派一人去 6F 取號',chips:['walk:同棟'],must:true},
         {t:'18:00',title:'晚餐：迴轉壽司トリトン（Solamachi 6F）',note:'北海道人氣迴轉壽司，兒童椅 ✓',type:'meal'},
         {t:'19:30',title:'回飯店',note:'押上→淺草轉銀座線，約 20 分',chips:['asakusa','ginza'],type:'rest'}
-      ]},
-    { d:'Day 3｜12/15（二）', tab:'12/15', sub:'上野・外苑', title:'上野主場日：動物園看貓熊、敘敘苑午餐，晚上神宮外苑市集',
-      lede:'上午全在飯店步行圈，吃完燒肉回飯店午休，傍晚才出遠門。',
+      ],
+      rain:{fc:'降雨 90%，上午雨最大（約 11mm），下午轉小',plan:['順序反過來：09:30 直接搭到押上，10:00 進墨田水族館（改成主行程）','Solamachi 吃午餐、慢逛、推車午睡；15:45 寗寗購物、18:00 晚餐照原案','River Walk 和 Mizumachi 是戶外，雨天這趟放棄','淺草寺挪到 Day 4 早上 08:30–09:30（銀座線 5 分），再搭到東京車站接 KITTE','晴空塔市集在 4F 戶外：雨大只看 17:30 點燈就進室內']}},
+    { d:'Day 3｜12/15（二）', tab:'12/15', sub:'上野・御徒町', title:'上野主場日：動物園看貓熊、敘敘苑午餐，傍晚阿美橫丁＋多慶屋一次買齊',
+      lede:'整天都在飯店步行圈，不搭電車。神宮外苑今年沒有辦聖誕市集，傍晚改成多慶屋採買。',
       items:[
         {t:'09:30–11:15',title:'上野動物園（開園即入場）',note:'幼兒免費；看貓熊趁早；推車 OK、哺乳室 ✓',chips:['walk:10 分'],must:true},
         {t:'11:30–13:00',title:'午餐：敘敘苑 上野不忍口店',note:'商業午餐；已預約＋兒童椅',chips:['walk:5 分'],type:'meal'},
         {t:'13:00–14:30',title:'回飯店午休',chips:['walk:10 分'],type:'rest'},
-        {t:'15:00–17:00',title:'阿美橫丁＋ヤマシロヤ玩具店',note:'藥妝補貨；五層樓玩具店在上野站對面。👗 順路：ABAB 赤札堂 4F Honeys',chips:['walk']},
-        {t:'17:30–19:30',title:'東京聖誕市集（明治神宮外苑）',note:'14 公尺聖誕金字塔、德式木屋；需預購入場券',chips:['ginza:外苑前 約 25 分'],must:true},
-        {t:'20:00',title:'回飯店',chips:['ginza:直達'],type:'rest'}
-      ]},
+        {t:'15:00–16:45',title:'阿美橫丁＋ヤマシロヤ玩具店',note:'藥妝補貨；五層樓玩具店在上野站對面。👗 順路：ABAB 赤札堂 4F Honeys',chips:['walk']},
+        {t:'16:45–18:15',title:'多慶屋（御徒町）',note:'紫色大樓，藥妝、零食、伴手禮、家電一站買齊；退稅手續費由店家吸收，同店同日未稅滿 ¥5,000 一起結',chips:['walk:阿美橫丁往南 5 分'],must:true},
+        {t:'18:30',title:'晚餐：上野・御徒町一帶',note:'atre 上野、松坂屋上野都有兒童椅；吃完走回飯店',chips:['walk'],type:'meal'},
+        {t:'19:30',title:'回飯店',chips:['walk:10 分'],type:'rest'}
+      ],
+      rain:{fc:'降雨 40%，下午轉晴',plan:['上午下雨：動物園改國立科學博物館（上野公園內、室內，有恐龍與動物標本）','阿美橫丁多是騎樓、多慶屋是室內，下午照走']}},
     { d:'Day 4｜12/16（三）', tab:'12/16', sub:'丸之內・芝公園', title:'東京車站 × Café 1894 × 丸之內燈海，傍晚芝公園配東京鐵塔',
       lede:'KITTE 展望台看新幹線是幼兒殺手鐧；下午在 1894 年銀行營業廳喝下午茶。',
       items:[
@@ -554,9 +588,10 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'12:30–14:00',title:'午休（KITTE 休憩區）',note:'丸之內百貨哺乳室完善',type:'rest'},
         {t:'14:30–15:45',title:'下午茶：Café 1894（三菱一號館美術館）',note:'11/16 搶訂的位子；挑高木格天井',chips:['walk:5 分'],must:true},
         {t:'16:00–17:00',title:'丸之內仲通燈海＋丸大樓',note:'16:00 點燈，1.2 公里香檳金燈海，推車平順',chips:['walk']},
-        {t:'17:30–19:30',title:'芝公園聖誕市集＋東京鐵塔',note:'聖誕金字塔與鐵塔同框',chips:['mita:大手町→芝公園 約 15 分'],must:true},
+        {t:'17:30–19:30',title:'芝公園聖誕市集＋東京鐵塔',note:'聖誕金字塔與鐵塔同框；KKday 預售票送馬克杯',chips:['mita:大手町→芝公園 約 15 分'],must:true},
         {t:'20:00',title:'回飯店',note:'約 35 分',chips:['mita','ginza'],type:'rest'}
-      ]},
+      ],
+      rain:{fc:'降雨 30%，晴',plan:['KITTE、丸大樓、Café 1894 全室內，照走','芝公園市集是戶外：小雨撐傘照去，雨大看 KKday 票券雨天規則再決定','若 Day 2 雨備把淺草寺挪過來：08:30 淺草寺 → 09:40 銀座線到東京車站']}},
     { d:'Day 5｜12/17（四）', tab:'12/17', sub:'銀座・六本木', title:'銀座媽媽購物日：兩條平行路線，中午與下午各會合一次',
       lede:'媽媽自由購物，爸爸帶寗寗有專屬據點；12:00 煉瓦亭、15:30 UNIQLO 會合，傍晚一起去六本木。',
       items:[
@@ -572,7 +607,8 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'17:00–18:00',title:'欅木坂通 SNOW & BLUE 燈海',note:'80 萬顆藍白燈＋東京鐵塔',chips:['hibiya:銀座→六本木 10 分'],must:true},
         {t:'17:30–19:00',title:'六本木聖誕市集（大屋根 Plaza）',note:'歐風市集、聖誕雜貨最後採買'},
         {t:'19:30',title:'回飯店，開始打包',chips:['hibiya:30 分 直達'],type:'rest'}
-      ]},
+      ],
+      rain:{fc:'降雨 80%，全天小雨（約 6mm）',plan:['銀座的店大多在室內，店與店之間盡量走銀座站地下通道；推車掛雨罩','六本木燈海和市集都在戶外：小雨照去，看燈 30 分鐘就撤','雨大就不去六本木：GINZA SIX 6F 吃晚餐，直接回飯店打包']}},
     { d:'Day 6｜12/18（五）', tab:'12/18', sub:'返程', title:'返程日：08:40 Skyliner，成田先過海關確認、再託運',
       lede:'前晚打包完成，早上只做退房與移動。免稅確認順序反了可能退不到稅。',
       items:[
@@ -584,13 +620,21 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'12:25',title:'BR107 起飛',note:'機上就是寗寗的午睡時段',chips:['plane']},
         {t:'15:45',title:'抵達高雄 → 入境、領行李',note:'約 45 分鐘；出關後聯絡特約停車場接駁'},
         {t:'16:30',title:'取車，開車回家',note:'安全座椅一直留在車上',chips:['car']}
-      ]}
+      ],
+      rain:{fc:'降雨 40%',plan:['飯店到京成上野 3 分鐘，之後全程室內']}}
   ];
 
   /* ---------- 渲染 ---------- */
   var tabsEl=document.getElementById('daytabs'), panel=document.getElementById('daypanel');
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-  function mustTag(it){return it.must?' <span class="tag coral must">'+esc(it.mustText||'必去')+'</span>':'';}
+  function mustTag(it){
+    if(it.opt) return ' <span class="tag water must">可選</span>';
+    return it.must?' <span class="tag coral must">'+esc(it.mustText||'必去')+'</span>':'';
+  }
+  function rainCard(r){
+    if(!r) return '';
+    return '<div class="raincard"><b class="h">☔ 雨備方案</b><span>預報：'+esc(r.fc)+'</span><ol>'+r.plan.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ol></div>';
+  }
   function renderItem(it){
     if(it.split){
       var half=function(x){return '<div><b>'+esc(x.who)+'</b>'+esc(x.title)+mustTag(x)+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+chips(x.chips)+'</div>';};
@@ -601,7 +645,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
   }
   function renderDay(i,animate){
     var d=DAYS[i];
-    panel.innerHTML='<div class="day-head"><div class="d">'+esc(d.d)+'</div><h3>'+esc(d.title)+'</h3><p>'+esc(d.lede)+'</p></div><div class="tl">'+d.items.map(renderItem).join('')+'</div>';
+    panel.innerHTML='<div class="day-head"><div class="d">'+esc(d.d)+'</div><h3>'+esc(d.title)+'</h3><p>'+esc(d.lede)+'</p></div><div class="tl">'+d.items.map(renderItem).join('')+'</div>'+rainCard(d.rain);
     Array.prototype.forEach.call(tabsEl.children,function(b,j){
       b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i?'true':'false');
       if(j===i&&animate&&!reduce){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
@@ -646,10 +690,41 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
   }
   tick(); setInterval(tick,1000);
 
-  /* ---------- 可打勾清單（localStorage） ---------- */
-  var KEY='tokyo2026-checks', state={};
-  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  /* ---------- 可打勾清單：Supabase 雲端同步（全家共用一份） ---------- */
+  var SB='https://cowljafosekwvxithwjd.supabase.co/rest/v1/rpc/', SBK='sb_publishable_YP57cbbDJSP7-PvBgtKivA_25uDcp5n', TRIP='tokyo2026';
+  var KEY='tokyo2026-checks', CODEKEY='tokyo2026-code', state={}, code='', pending={}, seedLocal=false, busy=false, lastSync=null;
+  var syncEl=document.getElementById('sync');
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+  try{state=JSON.parse(lsGet(KEY)||'{}')||{};}catch(e){state={};}
+  var hm=location.hash.match(/[#&]sync=([^&]+)/);
+  if(hm){code=decodeURIComponent(hm[1]);lsSet(CODEKEY,code);seedLocal=true;try{history.replaceState(null,'',location.pathname+location.search+'#todo');}catch(e){}}
+  if(!code) code=lsGet(CODEKEY)||'';
+  function rpc(fn,body){
+    return fetch(SB+fn,{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}
+        if(!r.ok){var err=new Error((j&&j.message)||('HTTP '+r.status));throw err;} return j;});});
+  }
+  function hhmm(d){return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();}
+  function render(mode){
+    syncEl.className='sync '+mode;
+    if(mode==='need'||mode==='bad'){
+      syncEl.innerHTML='<span>'+(mode==='bad'?'⚠️ 家庭密碼不對，再輸入一次：':'🔑 輸入家庭密碼，打勾就會跟另一支手機同步：')+'</span>'+
+        '<input id="syncCode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="家庭密碼"><button type="button" id="syncGo">連線</button>';
+      var inp=document.getElementById('syncCode');
+      function go(){var v=inp.value.trim();if(!v)return;code=v;lsSet(CODEKEY,code);seedLocal=true;render('wait');pull();}
+      document.getElementById('syncGo').addEventListener('click',go);
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+    }else if(mode==='wait'){
+      syncEl.innerHTML='<span>☁️ 連線中…</span>';
+    }else if(mode==='ok'){
+      syncEl.innerHTML='<span>☁️ 已同步・兩支手機共用'+(lastSync?'（'+hhmm(lastSync)+' 更新）':'')+'</span><button type="button" class="lnk" id="syncOut">換密碼</button>';
+      document.getElementById('syncOut').addEventListener('click',function(){code='';lsSet(CODEKEY,null);render('need');});
+    }else if(mode==='err'){
+      syncEl.innerHTML='<span>⚠️ 暫時連不上雲端，打勾先記在這支手機，連上後自動補傳</span><button type="button" id="syncRetry">重試</button>';
+      document.getElementById('syncRetry').addEventListener('click',function(){pull();});
+    }
+  }
   function updateProg(){
     document.querySelectorAll('[data-prog]').forEach(function(p){
       var ul=document.querySelector('.cl[data-list="'+p.getAttribute('data-prog')+'"]'); if(!ul) return;
@@ -658,14 +733,50 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
       p.style.background=(all.length&&done.length===all.length)?'var(--green)':'var(--yellow)';
     });
   }
+  function applyState(){
+    document.querySelectorAll('.cl input[data-k]').forEach(function(cb){cb.checked=!!state[cb.getAttribute('data-k')];});
+    updateProg();
+  }
+  function flush(){
+    var keys=Object.keys(pending); if(!code||!keys.length) return Promise.resolve();
+    return Promise.all(keys.map(function(k){var v=pending[k];
+      return rpc('trip_checks_set',{p_trip:TRIP,p_code:code,p_item:k,p_done:v}).then(function(){if(pending[k]===v)delete pending[k];});
+    })).then(function(){lastSync=new Date();render('ok');});
+  }
+  function pull(){
+    if(!code){render('need');return;}
+    if(busy) return; busy=true;
+    rpc('trip_checks_get',{p_trip:TRIP,p_code:code}).then(function(rows){
+      rows=rows||[];
+      if(seedLocal&&!rows.length){Object.keys(state).forEach(function(k){pending[k]=true;});}
+      seedLocal=false;
+      var ns={}; rows.forEach(function(r){if(r.done)ns[r.item_key]=1;});
+      Object.keys(pending).forEach(function(k){if(pending[k])ns[k]=1;else delete ns[k];});
+      state=ns; lsSet(KEY,JSON.stringify(state)); applyState(); lastSync=new Date(); render('ok');
+      return flush();
+    }).catch(function(e){
+      if(/invalid code/.test(e.message)){code='';lsSet(CODEKEY,null);render('bad');}
+      else render('err');
+    }).then(function(){busy=false;});
+  }
   document.querySelectorAll('.cl input[data-k]').forEach(function(cb){
-    var k=cb.getAttribute('data-k'); cb.checked=!!state[k];
-    cb.addEventListener('change',function(){ if(cb.checked) state[k]=1; else delete state[k]; save(); updateProg(); });
+    var k=cb.getAttribute('data-k');
+    cb.addEventListener('change',function(){
+      if(cb.checked)state[k]=1;else delete state[k];
+      lsSet(KEY,JSON.stringify(state)); updateProg();
+      pending[k]=cb.checked;
+      if(code) flush().catch(function(){render('err');});
+    });
   });
-  updateProg();
+  applyState();
+  render(code?'wait':'need');
+  pull();
+  setInterval(function(){if(document.visibilityState==='visible'&&code&&!Object.keys(pending).length)pull();},20000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&code)pull();});
   document.getElementById('resetAll').addEventListener('click',function(){
-    if(!confirm('清除這支手機上所有打勾？')) return;
-    state={}; save(); document.querySelectorAll('.cl input[data-k]').forEach(function(cb){cb.checked=false;}); updateProg();
+    if(!confirm(code?'清除兩支手機共用的所有打勾？':'清除這支手機上所有打勾？')) return;
+    state={}; pending={}; lsSet(KEY,'{}'); applyState();
+    if(code) rpc('trip_checks_reset',{p_trip:TRIP,p_code:code}).then(function(){lastSync=new Date();render('ok');}).catch(function(){render('err');});
   });
 
   /* ---------- 選單目前位置 ---------- */
