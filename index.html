@@ -406,6 +406,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
       <li><label><input type="checkbox" data-k="t-cafe1894"><span>Café 1894：官網搶訂 12/16 下午茶 <span class="tag coral due">11/16 00:00</span></span></label></li>
       <li><label><input type="checkbox" data-k="t-shiba-kkday"><span>KKday：買 12/16 <b>芝公園聖誕市集</b>門票 <span class="tag coral due">預售送馬克杯</span></span></label></li>
       <li><label><input type="checkbox" data-k="t-jojoen"><span>敘敘苑上野不忍口店：預約 12/15 午餐，備註兒童椅</span></label></li>
+      <li><label><input type="checkbox" data-k="t-regal"><span>REGAL 51DL GORE-TEX 全黑（¥27,500）：官網對「ヤエチカ店」申請留貨，填平常尺寸＋大半號兩雙，12/16 中午去試 <span class="tag coral due">12/12 前</span></span></label></li>
       <li><label><input type="checkbox" data-k="t-valextra"><span>Valextra：官網來店予約 12/17 13:30 銀座三越 1F，指定款式請店家留貨</span></label></li>
       <li><label><input type="checkbox" data-k="t-pokemon"><span>姪兒寶可夢視訊：約好 12/13 台灣 13:45（備案 18:15），請他先給清單、預算與 LINE</span></label></li>
       <li><label><input type="checkbox" data-k="t-skyliner"><span>Skyliner：買去回程電子票</span></label></li>
@@ -585,7 +586,9 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
       items:[
         {t:'10:00–11:30',title:'東京車站 KITTE 6F 展望台看新幹線',note:'免費、室內、推車 OK',chips:['jr:上野→東京 8 分'],must:true},
         {t:'11:30–12:30',title:'午餐：根室花まる KITTE 店',note:'迴轉壽司；11:15 前取號',type:'meal'},
-        {t:'12:30–14:00',title:'午休（KITTE 休憩區）',note:'丸之內百貨哺乳室完善',type:'rest'},
+        {split:true,t:'12:30–14:00',
+         a:{who:'👨 爸爸',title:'12:30 REGAL ヤエチカ 試穿 51DL GORE-TEX 全黑款',note:'八重洲地下街，從丸之內側穿過東京車站約 10 分；¥27,500 含稅、可免稅。EE 楦：穿旅行襪試平常 REGAL 尺寸和大半號，走幾步確認小趾不擠、腳跟不滑',chips:['walk:穿過東京車站 10 分'],must:true,mustText:'必買'},
+         b:{who:'👩👧 媽媽＋寗寗',title:'午休（KITTE 休憩區）',note:'丸之內百貨哺乳室完善；爸爸 13:30 前回來會合'}},
         {t:'14:30–15:45',title:'下午茶：Café 1894（三菱一號館美術館）',note:'11/16 搶訂的位子；挑高木格天井',chips:['walk:5 分'],must:true},
         {t:'16:00–17:00',title:'丸之內仲通燈海＋丸大樓',note:'16:00 點燈，1.2 公里香檳金燈海，推車平順',chips:['walk']},
         {t:'17:30–19:30',title:'芝公園聖誕市集＋東京鐵塔',note:'聖誕金字塔與鐵塔同框；KKday 預售票送馬克杯',chips:['mita:大手町→芝公園 約 15 分'],must:true},
