@@ -129,6 +129,9 @@ section:last-of-type{padding-bottom:40px}
 .wx div{background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:6px 2px;text-align:center;font-size:.72rem;line-height:1.3}
 .wx div b{display:block;font-size:1.1rem}
 .wx div.rain{background:var(--water-l)}
+.wx div .t{display:block;font-weight:700;font-size:.74rem;margin-top:1px}
+.wx div .t i{font-style:normal;color:#3d7fa6}
+.wx div .p{display:block;font-size:.68rem;opacity:.8}
 .wx-note{font-size:.78rem;opacity:.75;margin:-6px 0 12px}
 .raincard{margin-top:14px;background:var(--water-l);border:var(--bw) solid var(--ink);border-radius:var(--r-s);padding:10px 12px;font-size:.88rem}
 .raincard b.h{display:block;font-size:.95rem;margin-bottom:2px}
@@ -347,14 +350,14 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
 <section id="days" class="wrap">
   <div class="h-sec"><span class="dot"></span><h2>每日行程</h2></div>
   <div class="wx" aria-label="天氣預報">
-    <div>12/13<b>☁️</b>40%</div>
-    <div class="rain">12/14<b>🌧️</b>90%</div>
-    <div>12/15<b>⛅</b>40%</div>
-    <div>12/16<b>☀️</b>30%</div>
-    <div class="rain">12/17<b>🌧️</b>80%</div>
-    <div>12/18<b>⛅</b>40%</div>
+    <div class="rain">12/13<b>🌦️</b><span class="t">12° / <i>7°</i></span><span class="p">☔ 70%</span></div>
+    <div class="rain">12/14<b>🌧️</b><span class="t">7° / <i>6°</i></span><span class="p">☔ 80%</span></div>
+    <div>12/15<b>☁️</b><span class="t">9° / <i>5°</i></span><span class="p">☔ 30%</span></div>
+    <div>12/16<b>⛅</b><span class="t">9° / <i>3°</i></span><span class="p">☔ 40%</span></div>
+    <div class="rain">12/17<b>🌧️</b><span class="t">9° / <i>4°</i></span><span class="p">☔ 70%</span></div>
+    <div>12/18<b>☀️</b><span class="t">18° / <i>7°</i></span><span class="p">☔ 30%</span></div>
   </div>
-  <p class="wx-note">降雨機率：<a href="https://tenki.jp/forecast/3/16/4410/13106/10days.html" target="_blank" rel="noopener">tenki.jp 台東區</a> 12/9 發表。<b>Day 2、Day 5 有雨</b>，各日下方有 ☔ 雨備；出發前一天再看一次。</p>
+  <p class="wx-note">最高／<span style="color:#3d7fa6">最低</span>氣溫與降雨機率：<a href="https://tenki.jp/forecast/3/16/4410/13106/10days.html" target="_blank" rel="noopener">tenki.jp 台東區</a> 12/12 20:00 發表。<b>Day 1 傍晚、Day 2 上午、Day 5 白天有雨</b>，最低 3°C；各日下方有 ☔ 雨備。</p>
   <div class="daytabs" id="daytabs" role="tablist" aria-label="選擇日期"></div>
   <div class="daypanel" id="daypanel" role="tabpanel"></div>
   <p class="muted" style="margin-top:10px">● 珊瑚色＝必去　● 黃色＝用餐　● 水色＝休息；水色「可選」標籤＝看寗寗狀況決定。各景點的地圖連結、退稅、購物與市集細節在 <a href="guide.html">攻略 →</a></p>
@@ -704,7 +707,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'19:10–19:40',title:'業務超市（飯店旁）',note:'副食品、牛奶、水果、隔日早餐',chips:['walk:飯店旁']},
         {t:'19:45',title:'回飯店洗澡、早睡',type:'rest'}
       ],
-      rain:{fc:'降雨 40%，影響小',plan:['計程車到髙島屋門口，寶可夢中心與晚餐都在館內','業務超市在飯店旁，撐傘 3 分鐘']}},
+      rain:{fc:'降雨 70%，下午起轉雨（傍晚約 1mm），7–12°C',plan:['計程車到髙島屋門口，寶可夢中心與晚餐都在館內','業務超市在飯店旁，撐傘 3 分鐘']}},
     { d:'Day 2｜12/14（一）', tab:'12/14', sub:'淺草・隅田川・晴空塔', title:'淺草 → 走 SUMIDA RIVER WALK 過河 → 東京 MIZUMACHI → Solamachi，傍晚市集點燈',
       lede:'一路往東走，不走回頭路：早上淺草寺，步行過隅田川，Mizumachi 吃午餐，下午整段待在晴空塔室內。上野動物園週一休園。',
       items:[
@@ -718,7 +721,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'18:00',title:'晚餐：迴轉壽司トリトン（Solamachi 6F）',note:'北海道人氣迴轉壽司，兒童椅 ✓',type:'meal'},
         {t:'19:30',title:'回飯店',note:'押上→淺草轉銀座線，約 20 分',chips:['asakusa','ginza'],type:'rest'}
       ],
-      rain:{fc:'降雨 90%，上午雨最大（約 11mm），下午轉小',plan:['順序反過來：09:30 直接搭到押上，10:00 進墨田水族館（改成主行程）','Solamachi 吃午餐、慢逛、推車午睡；15:45 寗寗購物、18:00 晚餐照原案','River Walk 和 Mizumachi 是戶外，雨天這趟放棄','淺草寺挪到 Day 4 早上 08:30–09:30（銀座線 5 分），再搭到東京車站接 KITTE','晴空塔市集在 4F 戶外：雨大只看 17:30 點燈就進室內']}},
+      rain:{fc:'降雨 80%，雨集中在上午（06–12 時約 9mm），下午降雨機率 40%，6–7°C 很冷',plan:['順序反過來：09:30 直接搭到押上，10:00 進墨田水族館（改成主行程）','Solamachi 吃午餐、慢逛、推車午睡；15:45 寗寗購物、18:00 晚餐照原案','River Walk 和 Mizumachi 是戶外，雨天這趟放棄','淺草寺挪到 Day 4 早上 08:30–09:30（銀座線 5 分），再搭到東京車站接 KITTE','晴空塔市集在 4F 戶外：雨大只看 17:30 點燈就進室內']}},
     { d:'Day 3｜12/15（二）', tab:'12/15', sub:'上野・御徒町', title:'上野主場日：動物園看貓熊、敘敘苑午餐，傍晚阿美橫丁＋多慶屋一次買齊',
       lede:'整天都在飯店步行圈，不搭電車。神宮外苑今年沒有辦聖誕市集，傍晚改成多慶屋採買。',
       items:[
@@ -730,7 +733,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'18:30',title:'晚餐：上野・御徒町一帶',note:'atre 上野、松坂屋上野都有兒童椅；吃完走回飯店',chips:['walk'],type:'meal'},
         {t:'19:30',title:'回飯店',chips:['walk:10 分'],type:'rest'}
       ],
-      rain:{fc:'降雨 40%，下午轉晴',plan:['上午下雨：動物園改國立科學博物館（上野公園內、室內，有恐龍與動物標本）','阿美橫丁多是騎樓、多慶屋是室內，下午照走']}},
+      rain:{fc:'降雨 30%，陰天，5–9°C',plan:['上午下雨：動物園改國立科學博物館（上野公園內、室內，有恐龍與動物標本）','阿美橫丁多是騎樓、多慶屋是室內，下午照走']}},
     { d:'Day 4｜12/16（三）', tab:'12/16', sub:'丸之內・芝公園', title:'東京車站 × Café 1894 × 丸之內燈海，傍晚芝公園配東京鐵塔',
       lede:'KITTE 展望台看新幹線是幼兒殺手鐧；下午在 1894 年銀行營業廳喝下午茶。',
       items:[
@@ -744,7 +747,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'17:30–19:30',title:'芝公園聖誕市集＋東京鐵塔',note:'聖誕金字塔與鐵塔同框；KKday 預售票送馬克杯',chips:['mita:大手町→芝公園 約 15 分'],must:true},
         {t:'20:00',title:'回飯店',note:'約 35 分',chips:['mita','ginza'],type:'rest'}
       ],
-      rain:{fc:'降雨 30%，晴',plan:['KITTE、丸大樓、Café 1894 全室內，照走','芝公園市集是戶外：小雨撐傘照去，雨大看 KKday 票券雨天規則再決定','若 Day 2 雨備把淺草寺挪過來：08:30 淺草寺 → 09:40 銀座線到東京車站']}},
+      rain:{fc:'降雨 40%，多雲時晴，3–9°C（最冷的一天）',plan:['KITTE、丸大樓、Café 1894 全室內，照走','芝公園市集是戶外：小雨撐傘照去，雨大看 KKday 票券雨天規則再決定','若 Day 2 雨備把淺草寺挪過來：08:30 淺草寺 → 09:40 銀座線到東京車站']}},
     { d:'Day 5｜12/17（四）', tab:'12/17', sub:'銀座・六本木', title:'銀座媽媽購物日：兩條平行路線，中午與下午各會合一次',
       lede:'媽媽自由購物，爸爸帶寗寗有專屬據點；12:00 煉瓦亭、15:30 UNIQLO 會合，傍晚一起去六本木。',
       items:[
@@ -761,7 +764,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'17:30–19:00',title:'六本木聖誕市集（大屋根 Plaza）',note:'歐風市集、聖誕雜貨最後採買'},
         {t:'19:30',title:'回飯店，開始打包',chips:['hibiya:30 分 直達'],type:'rest'}
       ],
-      rain:{fc:'降雨 80%，全天小雨（約 6mm）',plan:['銀座的店大多在室內，店與店之間盡量走銀座站地下通道；推車掛雨罩','六本木燈海和市集都在戶外：小雨照去，看燈 30 分鐘就撤','雨大就不去六本木：GINZA SIX 6F 吃晚餐，直接回飯店打包']}},
+      rain:{fc:'降雨 70%，白天小雨（約 3mm），4–9°C',plan:['銀座的店大多在室內，店與店之間盡量走銀座站地下通道；推車掛雨罩','六本木燈海和市集都在戶外：小雨照去，看燈 30 分鐘就撤','雨大就不去六本木：GINZA SIX 6F 吃晚餐，直接回飯店打包']}},
     { d:'Day 6｜12/18（五）', tab:'12/18', sub:'返程', title:'返程日：08:40 Skyliner，成田先過海關確認、再託運',
       lede:'前晚打包完成，早上只做退房與移動。免稅確認順序反了可能退不到稅。',
       items:[
@@ -774,7 +777,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'15:45',title:'抵達高雄 → 入境、領行李',note:'約 45 分鐘；出關後聯絡特約停車場接駁'},
         {t:'16:30',title:'取車，開車回家',note:'安全座椅一直留在車上',chips:['car']}
       ],
-      rain:{fc:'降雨 40%',plan:['飯店到京成上野 3 分鐘，之後全程室內']}}
+      rain:{fc:'降雨 30%，晴，最高 18°C',plan:['飯店到京成上野 3 分鐘，之後全程室內']}}
   ];
 
   /* ---------- 渲染 ---------- */
