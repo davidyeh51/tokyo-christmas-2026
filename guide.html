@@ -421,6 +421,17 @@ td.new{font-weight:600;}
 }
 .day-nav button:hover{border-color:var(--green);}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+.lmap-wrap{margin:14px 0 18px}
+.lmap{width:100%;border:1px solid var(--line,#d9e3e0);border-radius:14px;overflow:hidden;background:#eef3f1;z-index:0}
+.lmap-cap{font-size:.78rem;color:var(--muted,#5e6f73);margin-top:6px}
+.lmap-pop b{display:block;font-size:.9rem;margin-bottom:3px}
+.lmap-pop p{font-size:.8rem;margin:0 0 6px;line-height:1.5}
+.lmap-pop a{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:#0f8f70;border-radius:999px;padding:2px 10px;margin:2px 4px 0 0;text-decoration:none}
+.lmap-pop a.s{background:#177f8f}
+@media(max-width:600px){.lmap{height:380px !important}}
+</style>
 </head>
 <body>
 <div style="background:#fff6d6;border-bottom:2px solid #c07d16;color:#5a4205;padding:8px 16px;font-size:.85rem;text-align:center">🆕 12/9 更新：Day 2 加 SUMIDA RIVER WALK／東京 MIZUMACHI、水族館改可選；<b>神宮外苑今年沒有辦聖誕市集</b>，Day 3 改多慶屋。每日雨備與最新行程<a href="./#days" style="color:#5a4205;font-weight:700">以首頁為準</a>。</div>
@@ -476,82 +487,10 @@ td.new{font-weight:600;}
   </div>
 
   <h2 class="section-title">全行程移動地圖：上野為中心，四個方向各去一天</h2>
-  <figure class="map-figure">
-    <svg viewBox="0 0 820 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="東京行程移動地圖，以上野為中心連往淺草晴空塔、神宮外苑、東京車站芝公園、銀座六本木">
-      <rect x="0" y="0" width="820" height="610" fill="#f8faf9"/>
-      <path d="M820,430 C740,470 700,540 690,610 L820,610 Z" fill="#dcecf2"/>
-      <path d="M612,52 C640,120 650,200 628,285 C610,360 590,440 574,530" stroke="#c3dfe8" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <text x="646" y="230" font-size="11" fill="#8aa8b2" font-family="sans-serif">隅田川</text>
-      <text x="742" y="560" font-size="11" fill="#8aa8b2" font-family="sans-serif">東京灣</text>
-      <ellipse cx="355" cy="323" rx="50" ry="35" fill="#e4eee6" stroke="#cadfd0" stroke-width="1.5"/>
-      <text x="355" y="328" font-size="12" fill="#7d9384" text-anchor="middle" font-family="sans-serif">皇居</text>
-
-      <g stroke-width="2" fill="none" stroke-dasharray="7 5">
-        <path d="M485,110 Q556,86 627,99" stroke="#177f8f"/>
-        <path d="M627,99 Q676,105 713,135" stroke="#177f8f"/>
-        <path d="M485,110 Q290,160 146,366" stroke="#0f8f70"/>
-        <path d="M485,110 Q448,235 422,366" stroke="#c07d16"/>
-        <path d="M422,366 Q382,450 318,537" stroke="#c07d16"/>
-        <path d="M485,110 Q510,270 443,419" stroke="#e25f48"/>
-        <path d="M443,419 Q330,445 212,511" stroke="#e25f48"/>
-        <path d="M485,102 Q540,58 592,36" stroke="#93a5a9"/>
-      </g>
-
-      <text x="556" y="76" font-size="11" fill="#177f8f" text-anchor="middle" font-family="sans-serif">銀座線 5分</text>
-      <text x="700" y="88" font-size="11" fill="#177f8f" text-anchor="middle" font-family="sans-serif">1站</text>
-      <text x="286" y="196" font-size="11" fill="#0f8f70" text-anchor="middle" font-family="sans-serif">JR 25分</text>
-      <text x="470" y="246" font-size="11" fill="#c07d16" text-anchor="start" font-family="sans-serif">JR 8分</text>
-      <text x="392" y="448" font-size="11" fill="#c07d16" text-anchor="start" font-family="sans-serif">三田線</text>
-      <text x="516" y="278" font-size="11" fill="#e25f48" text-anchor="start" font-family="sans-serif">銀座線 15分</text>
-      <text x="308" y="436" font-size="11" fill="#e25f48" text-anchor="middle" font-family="sans-serif">日比谷線 10分</text>
-
-      <rect x="592" y="12" width="216" height="34" rx="9" fill="#eef2f1" stroke="#d3dcd8"/>
-      <text x="700" y="34" font-size="12.5" fill="#5e6f73" text-anchor="middle" font-family="sans-serif">✈ 成田 T1 ⇄ Skyliner 45 分</text>
-
-      <g font-family="sans-serif">
-        <circle cx="485" cy="110" r="13" fill="#0d3b42"/>
-        <circle cx="485" cy="110" r="5" fill="#fff"/>
-        <text x="485" y="84" font-size="15" font-weight="700" fill="#10252c" text-anchor="middle">上野（基地）</text>
-        <text x="485" y="139" font-size="11.5" fill="#5e6f73" text-anchor="middle">飯店・動物園・阿美橫丁</text>
-
-        <circle cx="627" cy="99" r="9" fill="#fff" stroke="#177f8f" stroke-width="3.5"/>
-        <text x="627" y="74" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">淺草</text>
-
-        <circle cx="713" cy="135" r="9" fill="#fff" stroke="#177f8f" stroke-width="3.5"/>
-        <text x="713" y="162" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">晴空塔・押上</text>
-        <text x="713" y="178" font-size="11.5" fill="#177f8f" text-anchor="middle">Day 2 🎄🧸</text>
-
-        <circle cx="146" cy="366" r="9" fill="#fff" stroke="#0f8f70" stroke-width="3.5"/>
-        <text x="146" y="393" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">神宮外苑</text>
-        <text x="146" y="409" font-size="11.5" fill="#0f8f70" text-anchor="middle">Day 3 🎄</text>
-
-        <circle cx="422" cy="366" r="9" fill="#fff" stroke="#c07d16" stroke-width="3.5"/>
-        <text x="438" y="363" font-size="14" font-weight="700" fill="#10252c" text-anchor="start">東京車站・丸之內</text>
-
-        <circle cx="318" cy="537" r="9" fill="#fff" stroke="#c07d16" stroke-width="3.5"/>
-        <text x="318" y="564" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">芝公園・東京鐵塔</text>
-        <text x="318" y="580" font-size="11.5" fill="#c07d16" text-anchor="middle">Day 4 🎄</text>
-
-        <circle cx="443" cy="419" r="9" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="459" y="416" font-size="14" font-weight="700" fill="#10252c" text-anchor="start">銀座</text>
-        <text x="459" y="432" font-size="11.5" fill="#e25f48" text-anchor="start">Day 5 🛍️</text>
-
-        <circle cx="212" cy="511" r="9" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="196" y="508" font-size="14" font-weight="700" fill="#10252c" text-anchor="end">六本木</text>
-        <text x="196" y="524" font-size="11.5" fill="#e25f48" text-anchor="end">Day 5 🎄</text>
-      </g>
-
-      <g font-family="sans-serif">
-        <line x1="52" y1="576" x2="189" y2="576" stroke="#5e6f73" stroke-width="2"/>
-        <line x1="52" y1="571" x2="52" y2="581" stroke="#5e6f73" stroke-width="2"/>
-        <line x1="189" y1="571" x2="189" y2="581" stroke="#5e6f73" stroke-width="2"/>
-        <text x="120" y="594" font-size="11.5" fill="#5e6f73" text-anchor="middle">2 公里</text>
-        <path d="M44,26 L44,54 M44,26 L38,36 M44,26 L50,36" stroke="#5e6f73" stroke-width="2" fill="none"/>
-        <text x="60" y="36" font-size="12" fill="#5e6f73">N</text>
-      </g>
-    </svg>
-    <figcaption>依實際經緯度等比繪製（1 公分約 1.5 公里），車程為概略值。點下方各日卡片看當日詳細動線。</figcaption>
-  </figure>
+  <div class="lmap-wrap">
+    <div class="lmap" data-fit="all" style="height:460px"></div>
+    <p class="lmap-cap">OpenStreetMap 互動地圖：可縮放、拖曳；點任一地點可開 Google 地圖導航。右上角可切換每一天的圖層。</p>
+  </div>
 
   <div class="day-legend">
     <span><i style="background:#0d3b42"></i>上野基地</span>
@@ -1399,79 +1338,10 @@ td.new{font-weight:600;}
   </div>
 
   <h2 class="section-title">銀座徒步地圖：兩條路線與兩個會合點</h2>
-  <figure class="map-figure">
-    <svg viewBox="0 0 700 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="銀座購物徒步地圖，標示媽媽路線與爸爸女兒路線及兩個會合點">
-      <rect x="0" y="0" width="700" height="640" fill="#f8faf9"/>
-      <line x1="144" y1="577" x2="657" y2="224" stroke="#e6ebe8" stroke-width="26" stroke-linecap="round"/>
-      <line x1="110" y1="214" x2="700" y2="398" stroke="#eef1ef" stroke-width="20" stroke-linecap="round"/>
-      <text x="628" y="248" font-size="11.5" fill="#9aa8a2" font-family="sans-serif" text-anchor="middle">中央通</text>
-      <text x="72" y="212" font-size="11.5" fill="#9aa8a2" font-family="sans-serif">晴海通</text>
-
-      <g fill="none" stroke-width="2.5" stroke-dasharray="8 5">
-        <path d="M304,467 L485,275" stroke="#e25f48"/>
-        <path d="M485,275 L497,334" stroke="#e25f48"/>
-        <path d="M497,334 L110,275" stroke="#e25f48"/>
-        <path d="M110,275 L394,60" stroke="#e25f48"/>
-        <path d="M394,60 L600,178" stroke="#e25f48"/>
-      </g>
-      <g fill="none" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round">
-        <path d="M189,578 L485,275" stroke="#0f8f70"/>
-        <path d="M485,275 L449,215" stroke="#0f8f70"/>
-        <path d="M449,215 L394,60" stroke="#0f8f70"/>
-      </g>
-
-      <g font-family="sans-serif">
-        <rect x="262" y="320" width="84" height="27" rx="7" fill="#0d3b42"/>
-        <text x="304" y="339" font-size="13" fill="#fff" text-anchor="middle" font-weight="700" stroke="none">銀座站</text>
-
-        <circle cx="304" cy="467" r="10" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="322" y="464" font-size="14" font-weight="700" fill="#10252c">GINZA SIX</text>
-        <text x="322" y="480" font-size="11.5" fill="#a03156">👩 10:30　美妝・精品</text>
-
-        <circle cx="485" cy="275" r="12" fill="#e25f48" stroke="#fff" stroke-width="3"/>
-        <text x="503" y="272" font-size="14" font-weight="700" fill="#10252c">🍽️ 煉瓦亭</text>
-        <text x="503" y="288" font-size="11.5" fill="#e25f48">👨‍👩‍👧 12:00 會合①</text>
-
-        <circle cx="497" cy="334" r="10" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="515" y="338" font-size="14" font-weight="700" fill="#10252c">銀座三越</text>
-
-        <circle cx="110" cy="275" r="10" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="110" y="302" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">東急プラザ</text>
-        <text x="110" y="318" font-size="11.5" fill="#a03156" text-anchor="middle">👩 13:30　HANDS</text>
-
-        <circle cx="394" cy="60" r="12" fill="#e25f48" stroke="#fff" stroke-width="3"/>
-        <text x="412" y="57" font-size="14" font-weight="700" fill="#10252c">UNIQLO TOKYO</text>
-        <text x="412" y="73" font-size="11.5" fill="#e25f48">👨‍👩‍👧 15:30 會合②・幼兒服飾</text>
-        <text x="412" y="89" font-size="11.5" fill="#a03156">👗 4F PLST TOKYO（順路）</text>
-        <rect x="321" y="120" width="14" height="14" rx="3" fill="#fff" stroke="#a03156" stroke-width="3" transform="rotate(45 328 127)"/>
-        <text x="312" y="124" font-size="12.5" font-weight="700" fill="#10252c" text-anchor="end">Honeys</text>
-        <text x="312" y="139" font-size="11" fill="#a03156" text-anchor="end">👗 銀座インズ 1F（順路）</text>
-
-        <circle cx="600" cy="178" r="10" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="584" y="175" font-size="14" font-weight="700" fill="#10252c" text-anchor="end">伊東屋</text>
-        <text x="584" y="191" font-size="11.5" fill="#a03156" text-anchor="end">👩 12 層文具</text>
-
-        <circle cx="449" cy="215" r="10" fill="#fff" stroke="#0f8f70" stroke-width="3.5"/>
-        <text x="465" y="212" font-size="14" font-weight="700" fill="#10252c">教文館</text>
-        <text x="465" y="228" font-size="11.5" fill="#0f8f70">👨‍👧 14:30　繪本店</text>
-        <rect x="421" y="183" width="14" height="14" rx="3" fill="#fff" stroke="#0f8f70" stroke-width="3" transform="rotate(45 428 190)"/>
-        <text x="414" y="186" font-size="12.5" font-weight="700" fill="#10252c" text-anchor="end">Aesop 銀座</text>
-        <text x="414" y="201" font-size="11" fill="#0f8f70" text-anchor="end">👨 14:15 腋下噴霧</text>
-
-        <circle cx="189" cy="578" r="10" fill="#fff" stroke="#0f8f70" stroke-width="3.5"/>
-        <text x="207" y="575" font-size="14" font-weight="700" fill="#10252c">博品館 TOY PARK</text>
-        <text x="207" y="591" font-size="11.5" fill="#0f8f70">👨‍👧 10:30　四層樓玩具</text>
-      </g>
-
-      <g font-family="sans-serif">
-        <line x1="500" y1="600" x2="634" y2="600" stroke="#5e6f73" stroke-width="2"/>
-        <line x1="500" y1="595" x2="500" y2="605" stroke="#5e6f73" stroke-width="2"/>
-        <line x1="634" y1="595" x2="634" y2="605" stroke="#5e6f73" stroke-width="2"/>
-        <text x="567" y="618" font-size="11.5" fill="#5e6f73" text-anchor="middle">200 公尺</text>
-      </g>
-    </svg>
-    <figcaption>依實際經緯度等比繪製。—— 珊瑚色虛線為媽媽路線，⋯⋯ 綠色點線為爸爸女兒路線，實心圓為兩個會合點。</figcaption>
-  </figure>
+  <div class="lmap-wrap">
+    <div class="lmap" data-fit="Day 5" data-only="Day 5" data-zoom="16" style="height:460px"></div>
+    <p class="lmap-cap">Day 5 銀座各點（OpenStreetMap）：點地點看時段與說明，並可開 Google 地圖步行導航。</p>
+  </div>
 
   <div class="day-legend">
     <span><i style="background:#e25f48"></i>👩 媽媽路線</span>
@@ -2361,82 +2231,10 @@ td.new{font-weight:600;}
   </div>
 
   <h2 class="section-title">移動地圖總覽：上野為圓心，四個方向各去一天</h2>
-  <figure class="map-figure">
-    <svg viewBox="0 0 820 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="東京行程移動地圖，以上野為中心連往淺草晴空塔、神宮外苑、東京車站芝公園、銀座六本木">
-      <rect x="0" y="0" width="820" height="610" fill="#f8faf9"/>
-      <path d="M820,430 C740,470 700,540 690,610 L820,610 Z" fill="#dcecf2"/>
-      <path d="M612,52 C640,120 650,200 628,285 C610,360 590,440 574,530" stroke="#c3dfe8" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <text x="646" y="230" font-size="11" fill="#8aa8b2" font-family="sans-serif">隅田川</text>
-      <text x="742" y="560" font-size="11" fill="#8aa8b2" font-family="sans-serif">東京灣</text>
-      <ellipse cx="355" cy="323" rx="50" ry="35" fill="#e4eee6" stroke="#cadfd0" stroke-width="1.5"/>
-      <text x="355" y="328" font-size="12" fill="#7d9384" text-anchor="middle" font-family="sans-serif">皇居</text>
-
-      <g stroke-width="2" fill="none" stroke-dasharray="7 5">
-        <path d="M485,110 Q556,86 627,99" stroke="#177f8f"/>
-        <path d="M627,99 Q676,105 713,135" stroke="#177f8f"/>
-        <path d="M485,110 Q290,160 146,366" stroke="#0f8f70"/>
-        <path d="M485,110 Q448,235 422,366" stroke="#c07d16"/>
-        <path d="M422,366 Q382,450 318,537" stroke="#c07d16"/>
-        <path d="M485,110 Q510,270 443,419" stroke="#e25f48"/>
-        <path d="M443,419 Q330,445 212,511" stroke="#e25f48"/>
-        <path d="M485,102 Q540,58 592,36" stroke="#93a5a9"/>
-      </g>
-
-      <text x="556" y="76" font-size="11" fill="#177f8f" text-anchor="middle" font-family="sans-serif">銀座線 5分</text>
-      <text x="700" y="88" font-size="11" fill="#177f8f" text-anchor="middle" font-family="sans-serif">1站</text>
-      <text x="286" y="196" font-size="11" fill="#0f8f70" text-anchor="middle" font-family="sans-serif">JR 25分</text>
-      <text x="470" y="246" font-size="11" fill="#c07d16" text-anchor="start" font-family="sans-serif">JR 8分</text>
-      <text x="392" y="448" font-size="11" fill="#c07d16" text-anchor="start" font-family="sans-serif">三田線</text>
-      <text x="516" y="278" font-size="11" fill="#e25f48" text-anchor="start" font-family="sans-serif">銀座線 15分</text>
-      <text x="308" y="436" font-size="11" fill="#e25f48" text-anchor="middle" font-family="sans-serif">日比谷線 10分</text>
-
-      <rect x="592" y="12" width="216" height="34" rx="9" fill="#eef2f1" stroke="#d3dcd8"/>
-      <text x="700" y="34" font-size="12.5" fill="#5e6f73" text-anchor="middle" font-family="sans-serif">✈ 成田 T1 ⇄ Skyliner 45 分</text>
-
-      <g font-family="sans-serif">
-        <circle cx="485" cy="110" r="13" fill="#0d3b42"/>
-        <circle cx="485" cy="110" r="5" fill="#fff"/>
-        <text x="485" y="84" font-size="15" font-weight="700" fill="#10252c" text-anchor="middle">上野（基地）</text>
-        <text x="485" y="139" font-size="11.5" fill="#5e6f73" text-anchor="middle">飯店・動物園・阿美橫丁</text>
-
-        <circle cx="627" cy="99" r="9" fill="#fff" stroke="#177f8f" stroke-width="3.5"/>
-        <text x="627" y="74" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">淺草</text>
-
-        <circle cx="713" cy="135" r="9" fill="#fff" stroke="#177f8f" stroke-width="3.5"/>
-        <text x="713" y="162" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">晴空塔・押上</text>
-        <text x="713" y="178" font-size="11.5" fill="#177f8f" text-anchor="middle">Day 2 🎄🧸</text>
-
-        <circle cx="146" cy="366" r="9" fill="#fff" stroke="#0f8f70" stroke-width="3.5"/>
-        <text x="146" y="393" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">神宮外苑</text>
-        <text x="146" y="409" font-size="11.5" fill="#0f8f70" text-anchor="middle">Day 3 🎄</text>
-
-        <circle cx="422" cy="366" r="9" fill="#fff" stroke="#c07d16" stroke-width="3.5"/>
-        <text x="438" y="363" font-size="14" font-weight="700" fill="#10252c" text-anchor="start">東京車站・丸之內</text>
-
-        <circle cx="318" cy="537" r="9" fill="#fff" stroke="#c07d16" stroke-width="3.5"/>
-        <text x="318" y="564" font-size="14" font-weight="700" fill="#10252c" text-anchor="middle">芝公園・東京鐵塔</text>
-        <text x="318" y="580" font-size="11.5" fill="#c07d16" text-anchor="middle">Day 4 🎄</text>
-
-        <circle cx="443" cy="419" r="9" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="459" y="416" font-size="14" font-weight="700" fill="#10252c" text-anchor="start">銀座</text>
-        <text x="459" y="432" font-size="11.5" fill="#e25f48" text-anchor="start">Day 5 🛍️</text>
-
-        <circle cx="212" cy="511" r="9" fill="#fff" stroke="#e25f48" stroke-width="3.5"/>
-        <text x="196" y="508" font-size="14" font-weight="700" fill="#10252c" text-anchor="end">六本木</text>
-        <text x="196" y="524" font-size="11.5" fill="#e25f48" text-anchor="end">Day 5 🎄</text>
-      </g>
-
-      <g font-family="sans-serif">
-        <line x1="52" y1="576" x2="189" y2="576" stroke="#5e6f73" stroke-width="2"/>
-        <line x1="52" y1="571" x2="52" y2="581" stroke="#5e6f73" stroke-width="2"/>
-        <line x1="189" y1="571" x2="189" y2="581" stroke="#5e6f73" stroke-width="2"/>
-        <text x="120" y="594" font-size="11.5" fill="#5e6f73" text-anchor="middle">2 公里</text>
-        <path d="M44,26 L44,54 M44,26 L38,36 M44,26 L50,36" stroke="#5e6f73" stroke-width="2" fill="none"/>
-        <text x="60" y="36" font-size="12" fill="#5e6f73">N</text>
-      </g>
-    </svg>
-    <figcaption>依實際經緯度等比繪製。虛線為各日主要移動方向，車程為概略值，實際班次以 Google 地圖為準。</figcaption>
-  </figure>
+  <div class="lmap-wrap">
+    <div class="lmap" data-fit="all" style="height:600px"></div>
+    <p class="lmap-cap">全行程 47 個地點，依 Day 1–6、基地、緊急備援分圖層；虛線是當天大致移動順序（非實際路線）。點地點可開 Google 地圖導航。</p>
+  </div>
 
   <div class="day-legend">
     <span><i style="background:#0d3b42"></i>上野基地</span>
@@ -2566,6 +2364,68 @@ td.new{font-weight:600;}
   window.addEventListener("popstate",function(){show(location.hash.replace("#","")||"home",false);});
   window.addEventListener("hashchange",function(){show(location.hash.replace("#","")||"home",false);});
   show(location.hash.replace("#","")||"home",false);
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  if(!window.L) return;
+  var COLORS={'基地':'#10252c','Day 1':'#177f8f','Day 2':'#e25f48','Day 3':'#0f8f70','Day 4':'#c07d16','Day 5':'#a03156','Day 6':'#5e6f73','緊急':'#8a8a8a'};
+  function colorFor(name){for(var k in COLORS){if(name.indexOf(k)>=0)return COLORS[k];}return '#444';}
+  function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  var dataP=fetch('tokyo-christmas-2026.kml',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(txt){
+    var doc=new DOMParser().parseFromString(txt,'application/xml');
+    return Array.prototype.map.call(doc.getElementsByTagName('Folder'),function(f){
+      var fname=(f.getElementsByTagName('name')[0]||{}).textContent||'';
+      var pts=Array.prototype.map.call(f.getElementsByTagName('Placemark'),function(pm){
+        var c=((pm.getElementsByTagName('coordinates')[0]||{}).textContent||'').trim().split(',');
+        return {name:((pm.getElementsByTagName('name')[0]||{}).textContent||'').trim(),
+                desc:((pm.getElementsByTagName('description')[0]||{}).textContent||'').trim(),
+                lat:parseFloat(c[1]),lng:parseFloat(c[0])};
+      }).filter(function(p){return !isNaN(p.lat)&&!isNaN(p.lng);});
+      return {name:fname.trim(),color:colorFor(fname),pts:pts};
+    });
+  });
+  var built=[];
+  function build(el){
+    if(el._built) return; el._built=true;
+    dataP.then(function(folders){
+      var map=L.map(el,{scrollWheelZoom:false,tap:true});
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      var only=el.getAttribute('data-only'), fit=el.getAttribute('data-fit'), overlays={}, bounds=[];
+      folders.forEach(function(f){
+        if(only&&f.name.indexOf(only)<0) return;
+        var g=L.layerGroup(), seq=[];
+        f.pts.forEach(function(p){
+          var ll=[p.lat,p.lng];
+          var html='<div class="lmap-pop"><b>'+esc(p.name)+'</b>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+
+            '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'">Google 導航</a>'+
+            '<a class="s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng+'">Google 地圖</a></div>';
+          L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:f.color,fillOpacity:.95}).bindPopup(html,{maxWidth:260}).bindTooltip(p.name,{direction:'top',offset:[0,-6]}).addTo(g);
+          if(!/順路|轉乘|備援|緊急/.test(p.name)) seq.push(ll);
+          if(fit==='all'||(fit&&f.name.indexOf(fit)>=0)) bounds.push(ll);
+        });
+        if(/Day/.test(f.name)&&seq.length>1) L.polyline(seq,{color:f.color,weight:2.5,opacity:.7,dashArray:'6 6'}).addTo(g);
+        g.addTo(map);
+        overlays['<span style="color:'+f.color+';font-weight:700">●</span> '+esc(f.name)]=g;
+      });
+      if(!only) L.control.layers(null,overlays,{collapsed:window.innerWidth<700}).addTo(map);
+      if(bounds.length) map.fitBounds(bounds,{padding:[24,24],maxZoom:parseInt(el.getAttribute('data-zoom')||'16',10)});
+      else map.setView([35.69,139.77],12);
+      map.on('click',function(){map.scrollWheelZoom.enable();});
+      el._map=map; built.push(el);
+    }).catch(function(){el.innerHTML='<p style="padding:16px;font-size:.85rem">地圖載入失敗，請改用下方 Google 地圖連結。</p>';});
+  }
+  function visible(el){return el.offsetParent!==null&&el.offsetWidth>0;}
+  function scan(){document.querySelectorAll('.lmap').forEach(function(el){
+    if(!visible(el)) return;
+    if(!el._built) build(el); else if(el._map) setTimeout(function(){el._map.invalidateSize();},60);
+  });}
+  scan();
+  window.addEventListener('hashchange',function(){setTimeout(scan,80);});
+  window.addEventListener('popstate',function(){setTimeout(scan,80);});
+  document.addEventListener('click',function(){setTimeout(scan,120);});
+  window.addEventListener('resize',function(){built.forEach(function(el){if(el._map)el._map.invalidateSize();});});
 })();
 </script>
 </body>
