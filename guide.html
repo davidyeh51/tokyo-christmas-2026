@@ -2220,11 +2220,11 @@ td.new{font-weight:600;}
   <div class="map-hero">
     <div class="label">GOOGLE MY MAPS</div>
     <h2>🗺️ 全行程地圖：依日期分圖層，一次看完六天所有地點</h2>
-    <p>下載 KML 檔匯入 Google My Maps，就能在手機 Google 地圖離線查看全部 42 個地點，並依日期開關圖層。</p>
+    <p>下載 KML 檔匯入 Google My Maps，就能在手機 Google 地圖離線查看全部 47 個地點，並依日期開關圖層。</p>
   </div>
 
   <div class="metric-row">
-    <div class="metric teal"><div class="m-label">地圖標記點</div><div class="m-value">42 個</div><div class="m-note">含說明與時間</div></div>
+    <div class="metric teal"><div class="m-label">地圖標記點</div><div class="m-value">47 個</div><div class="m-note">含說明與時間</div></div>
     <div class="metric green"><div class="m-label">圖層數</div><div class="m-value">8 層</div><div class="m-note">可依日期開關</div></div>
     <div class="metric amber"><div class="m-label">電車段數</div><div class="m-value">14 段</div><div class="m-note">含步行接駁</div></div>
     <div class="metric coral"><div class="m-label">需轉乘的段</div><div class="m-value">僅 2 段</div><div class="m-note">其餘皆一線直達</div></div>
@@ -2403,7 +2403,7 @@ td.new{font-weight:600;}
             '<a class="s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng+'">Google 地圖</a></div>';
           L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:f.color,fillOpacity:.95}).bindPopup(html,{maxWidth:260}).bindTooltip(p.name,{direction:'top',offset:[0,-6]}).addTo(g);
           if(!/順路|轉乘|備援|緊急/.test(p.name)) seq.push(ll);
-          if(fit==='all'||(fit&&f.name.indexOf(fit)>=0)) bounds.push(ll);
+          if((fit==='all'&&p.lng<140.1)||(fit&&fit!=='all'&&f.name.indexOf(fit)>=0)) bounds.push(ll);
         });
         if(/Day/.test(f.name)&&seq.length>1) L.polyline(seq,{color:f.color,weight:2.5,opacity:.7,dashArray:'6 6'}).addTo(g);
         g.addTo(map);
