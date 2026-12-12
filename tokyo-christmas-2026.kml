@@ -36,10 +36,13 @@
     <Placemark><name>②  入住 &amp;Here TOKYO UENO（14:00）</name><styleUrl>#hotel</styleUrl>
       <description>13:45 抵京成上野，步行 3 分鐘。確認嬰兒床已備妥。</description>
       <Point><coordinates>139.7745,35.7118,0</coordinates></Point></Placemark>
-    <Placemark><name>③ ⚡ 寶可夢中心 TOKYO DX（全家 16:30-17:30 姪兒視訊採購）</name><styleUrl>#shop</styleUrl>
+    <Placemark><name>③ ⚡ 寶可夢中心 TOKYO DX（爸爸 16:30-17:30 姪兒視訊採購）</name><styleUrl>#shop</styleUrl>
       <description>日本橋髙島屋 S.C. 東館 5F，10:30-21:00。上野搭銀座線到日本橋約 10 分鐘、B2 出口直通。16:10 全家搭計程車前往，台灣時間 15:30 開始視訊。</description>
       <Point><coordinates>139.7737,35.6806,0</coordinates></Point></Placemark>
-    <Placemark><name>③-b 🍽️ 鼎泰豐 日本橋店（17:30-18:45 晚餐）</name><styleUrl>#food</styleUrl>
+    <Placemark><name>③-a 👩👧 日本橋髙島屋 本館（媽媽＋寗寗 16:30-17:30）</name><styleUrl>#shop</styleUrl>
+      <description>五處必逛：本館 5F familiar、MIKI HOUSE、Bonpoint；本館 1F COSME DECORTÉ；新館 1F gelato pique。先到免稅櫃台出示護照領 95 折卡（只限本館）。本館 5F 有育嬰室。</description>
+      <Point><coordinates>139.7741,35.6808,0</coordinates></Point></Placemark>
+    <Placemark><name>③-b 🍽️ 鼎泰豐 日本橋店（17:30-18:45 全家集合晚餐）</name><styleUrl>#food</styleUrl>
       <description>同在日本橋髙島屋 S.C.。備案：帝國飯店 特別食堂（本館 8F，有兒童餐盤）、たいめいけん 1F（日本橋室町 1-8-6，週日 11:00-20:00、L.O. 19:00）。營業時間與樓層出發前再確認。</description>
       <Point><coordinates>139.7738,35.6809,0</coordinates></Point></Placemark>
     <Placemark><name>④  業務超市 上野（19:10-19:40）</name><styleUrl>#shop</styleUrl>
