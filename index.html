@@ -555,17 +555,42 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
     <div class="card coral">
       <div class="cl-head"><h3>👩 媽媽｜出發前要辦</h3><span class="prog" data-prog="mom1">0/0</span></div>
       <ul class="cl" data-list="mom1">
-        <li><label><input type="checkbox" data-k="p-esim-mom"><span>eSIM：6 天<b>每日 1GB 流量型</b>；在台灣連 Wi-Fi 先安裝</span></label></li>
+        <li><label><input type="checkbox" data-k="p-esim-mom"><span>eSIM：6 天<b>每日 1GB 流量型</b>；在台灣連 Wi-Fi 先安裝，落地再開</span></label></li>
         <li><label><input type="checkbox" data-k="p-suica-mom"><span>iPhone 錢包加 Suica 儲 ¥5,000、設快速交通卡、試 Apple Pay 加值</span></label></li>
         <li><label><input type="checkbox" data-k="p-card-mom"><span>信用卡額度：Valextra 先刷含稅全額（例：未稅 ¥50 萬 → 先刷 ¥55 萬）</span></label></li>
         <li><label><input type="checkbox" data-k="p-mom-list"><span>Day 5 想買的款式、顏色、尺寸先列好（Valextra、美妝）</span></label></li>
+        <li><label><input type="checkbox" data-k="p-mom-valextra"><span>Valextra 來店予約確認信存手機（12/17 13:30 銀座三越 1F）</span></label></li>
       </ul>
-      <div class="cl-head" style="margin-top:12px"><h3>👩 媽媽｜行李要帶</h3><span class="prog" data-prog="mom2">0/0</span></div>
+      <div class="cl-head" style="margin-top:12px"><h3>👩 證件與錢</h3><span class="prog" data-prog="mom2">0/0</span></div>
       <ul class="cl" data-list="mom2">
+        <li><label><input type="checkbox" data-k="k-mom-id"><span>身分證、護照影本存手機</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-cards"><span>信用卡 ×2（不同銀行）、少量日圓、零錢包</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-vjw"><span>VJW 免稅 QR Code 截圖（Day 5 結帳出示）</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👩 3C</h3><span class="prog" data-prog="mom3">0/0</span></div>
+      <ul class="cl" data-list="mom3">
+        <li><label><input type="checkbox" data-k="k-mom-phone"><span>iPhone 17、充電線</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-power"><span>行動電源、耳機</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👩 衣物</h3><span class="prog" data-prog="mom4">0/0</span></div>
+      <ul class="cl" data-list="mom4">
         <li><label><input type="checkbox" data-k="k-mom-clothes"><span>大衣、發熱衣 ×3、針織 ×2、長褲裙 ×3、內衣襪子 ×6</span></label></li>
         <li><label><input type="checkbox" data-k="k-ginza"><span>Day 5 銀座購物日的出門裝</span></label></li>
-        <li><label><input type="checkbox" data-k="k-mom-shoes"><span>好走的鞋、圍巾、手套、暖暖包</span></label></li>
-        <li><label><input type="checkbox" data-k="k-mom-care"><span>保養品、化妝品、保濕乳液（東京冬天乾）</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-shoes"><span>好走的鞋（一天 1–2 萬步）</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-sleep"><span>睡衣</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👩 保養、化妝與盥洗</h3><span class="prog" data-prog="mom5">0/0</span></div>
+      <ul class="cl" data-list="mom5">
+        <li><label><input type="checkbox" data-k="k-mom-care"><span>保養品、保濕乳液（東京冬天乾）、護唇膏、護手霜</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-makeup"><span>化妝品、卸妝用品</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-wash"><span>洗髮乳、沐浴乳、洗面乳、牙刷牙膏、梳子</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-period"><span>生理用品</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👩 藥品與冬天配件</h3><span class="prog" data-prog="mom6">0/0</span></div>
+      <ul class="cl" data-list="mom6">
+        <li><label><input type="checkbox" data-k="k-mom-med"><span>個人常備藥（止痛、腸胃、感冒）</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-winter"><span>毛帽、手套、圍巾、暖暖包</span></label></li>
+        <li><label><input type="checkbox" data-k="k-mom-umbrella"><span>折傘</span></label></li>
       </ul>
     </div>
 
@@ -576,17 +601,37 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         <li><label><input type="checkbox" data-k="d-milk"><span>機上隨身包：奶、水、點心、濕紙巾、備用衣、安撫玩具</span></label></li>
         <li><label><input type="checkbox" data-k="d-stroller"><span>推車登機（長榮可到登機門）、嬰兒背帶隨身、<b>推車雨罩</b></span></label></li>
         <li><label><input type="checkbox" data-k="p-kid-med"><span>常備藥補齊（退燒、腸胃、鼻塞）、體溫計</span></label></li>
+        <li><label><input type="checkbox" data-k="p-kid-bassinet"><span>確認長榮 bassinet 與嬰兒餐、飯店嬰兒床都已申請（見待辦）</span></label></li>
       </ul>
-      <div class="cl-head" style="margin-top:12px"><h3>👧 寗寗｜行李要帶</h3><span class="prog" data-prog="kid2">0/0</span></div>
+      <div class="cl-head" style="margin-top:12px"><h3>👧 吃的</h3><span class="prog" data-prog="kid2">0/0</span></div>
       <ul class="cl" data-list="kid2">
-        <li><label><input type="checkbox" data-k="k-diaper"><span>尿布（約 6 片／天 ×6＋備用）、濕紙巾、尿布墊</span></label></li>
-        <li><label><input type="checkbox" data-k="k-milk"><span>奶粉分裝、奶瓶、保溫瓶、副食品餐具與圍兜</span></label></li>
+        <li><label><input type="checkbox" data-k="k-milk"><span>奶粉分裝、奶瓶、保溫瓶、奶瓶刷</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-food"><span>副食品、湯匙餐具、圍兜（到日本可在業務超市補）</span></label></li>
         <li><label><input type="checkbox" data-k="k-snack"><span>習慣的點心、米餅（機上與排隊救星）</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👧 換尿布</h3><span class="prog" data-prog="kid3">0/0</span></div>
+      <ul class="cl" data-list="kid3">
+        <li><label><input type="checkbox" data-k="k-diaper"><span>尿布（約 6 片／天 ×6＋備用）、濕紙巾</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-mat"><span>拋棄式尿布墊、尿布垃圾袋</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-cream"><span>屁屁膏</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👧 衣物</h3><span class="prog" data-prog="kid4">0/0</span></div>
+      <ul class="cl" data-list="kid4">
         <li><label><input type="checkbox" data-k="k-clothes"><span>發熱衣、連身厚外套、毛帽、手套、襪子、防風褲（每天 1 套＋備用 2 套）</span></label></li>
         <li><label><input type="checkbox" data-k="k-sleep"><span>睡衣、安撫物、熟悉的小被子</span></label></li>
-        <li><label><input type="checkbox" data-k="k-stroller2"><span>推車腳套</span></label></li>
-        <li><label><input type="checkbox" data-k="k-bath"><span>沐浴乳、乳液、護唇膏</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-shoes"><span>學步鞋（Day 1 可在 MIKI HOUSE 量腳）</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👧 出門用品</h3><span class="prog" data-prog="kid5">0/0</span></div>
+      <ul class="cl" data-list="kid5">
+        <li><label><input type="checkbox" data-k="k-stroller2"><span>推車腳套、推車掛勾</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-carrier"><span>嬰兒背帶（人多、搭電車時用）</span></label></li>
         <li><label><input type="checkbox" data-k="k-toys"><span>小玩具、貼紙書（餐廳等待用）</span></label></li>
+      </ul>
+      <div class="cl-head" style="margin-top:12px"><h3>👧 盥洗與藥品</h3><span class="prog" data-prog="kid6">0/0</span></div>
+      <ul class="cl" data-list="kid6">
+        <li><label><input type="checkbox" data-k="k-bath"><span>兒童沐浴乳、乳液、護唇膏</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-care"><span>指甲剪、小毛巾、紗布巾</span></label></li>
+        <li><label><input type="checkbox" data-k="k-kid-meds"><span>退燒藥、腸胃藥、鼻塞藥、體溫計、健保卡影本</span></label></li>
       </ul>
     </div>
 
