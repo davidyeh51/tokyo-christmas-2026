@@ -409,7 +409,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
       <li><label><input type="checkbox" data-k="t-jojoen"><span>敘敘苑上野不忍口店：預約 12/15 午餐，備註兒童椅</span></label></li>
       <li><label><input type="checkbox" data-k="t-regal"><span>REGAL 51DL GORE-TEX 全黑（¥27,500）：官網對「ヤエチカ店」申請留貨，填平常尺寸＋大半號兩雙，12/16 中午去試 <span class="tag coral due">12/12 前</span></span></label></li>
       <li><label><input type="checkbox" data-k="t-valextra"><span>Valextra：官網來店予約 12/17 13:30 銀座三越 1F，指定款式請店家留貨</span></label></li>
-      <li><label><input type="checkbox" data-k="t-pokemon"><span>姪兒寶可夢視訊：約好 12/13 台灣 13:45（備案 18:15），請他先給清單、預算與 LINE</span></label></li>
+      <li><label><input type="checkbox" data-k="t-pokemon"><span>姪兒寶可夢視訊：已約 12/13 <b>台灣 15:30</b>（日本 16:30），請他先給清單、預算與 LINE</span></label></li>
       <li><label><input type="checkbox" data-k="t-skyliner"><span>Skyliner：買去回程電子票</span></label></li>
       <li><label><input type="checkbox" data-k="t-parking"><span>機場特約停車場：預約 12/13 05:00 進場、12/18 約 16:30 接回；問接駁車能否放推車</span></label></li>
       <li><label><input type="checkbox" data-k="t-vjw"><span>Visit Japan Web：三人入境資料預填；入境後再產生<b>免稅 QR Code</b></span></label></li>
@@ -609,6 +609,7 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
     jr:      ['🟢 JR 山手線','green'],
     walk:    ['🚶 步行',''],
     car:     ['🚗 開車','green'],
+    taxi:    ['🚕 計程車','yellow'],
     stay:    ['🏨 飯店','']
   };
   function chips(list){
@@ -621,8 +622,8 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
 
   /* ---------- 行程資料 ---------- */
   var DAYS = [
-    { d:'Day 1｜12/13（日）', tab:'12/13', sub:'抵達', title:'抵達日：媽媽和寗寗補眠，爸爸跑一趟寶可夢中心幫姪兒視訊採購',
-      lede:'一律輕量。姪兒只有週日有空，所以採購排今天下午：銀座線一線到底，爸爸去回不到 2 小時。',
+    { d:'Day 1｜12/13（日）', tab:'12/13', sub:'抵達', title:'抵達日：全家睡到 16:00，一起搭計程車去日本橋寶可夢中心、吃晚餐',
+      lede:'一律輕量。下午先補眠，傍晚全家同一趟去日本橋：寶可夢中心幫姪兒視訊採購、在附近餐廳吃晚餐，回上野再逛飯店旁的業務超市。',
       items:[
         {t:'04:30',title:'住家開車出發 → 機場特約停車場',note:'捷運首班約 06:00 趕不上報到截止，所以開車；停好車搭接駁到國際航廈',chips:['car:約 30 分']},
         {t:'05:00',title:'高雄小港機場報到（航廈 I）',note:'長榮櫃檯；推車可帶到登機門',chips:['walk']},
@@ -630,13 +631,15 @@ footer{text-align:center;font-size:.8rem;padding:16px 16px 32px;border-top:var(-
         {t:'11:25',title:'抵達成田 T1',note:'入境＋領行李約 1 小時；入境後用 VJW 產生免稅 QR Code'},
         {t:'12:45',title:'Skyliner → 京成上野',note:'對號座 45 分鐘',chips:['skyliner:45 分']},
         {t:'14:00',title:'入住 &Here TOKYO UENO',note:'京成上野步行 3 分，確認嬰兒床',chips:['walk:3 分'],type:'rest'},
-        {split:true,t:'14:30–16:15',
-         a:{who:'👨 爸爸',title:'寶可夢中心 TOKYO DX',note:'日本橋髙島屋 S.C. 東館 5F；14:45–15:45 與姪兒視訊（台灣 13:45）',chips:['ginza:10 分','walk:B2 直通'],must:true},
-         b:{who:'👩👧 媽媽＋寗寗',title:'飯店午睡',note:'清晨 4:30 起床，下午補眠晚上才不鬧'}},
-        {t:'16:15–17:15',title:'業務超市＋便利商店採購',note:'副食品、牛奶、水果、隔日早餐',chips:['walk:飯店旁']},
-        {t:'17:30',title:'晚餐：黑船亭（洋食老舖）',note:'開店就入座避排隊；牛肉燴飯、高麗菜捲軟嫩可分食',chips:['walk:3 分'],type:'meal'}
+        {t:'14:30–16:00',title:'全家午睡',note:'清晨 4:30 起床，先補眠；16:00 起床整理',type:'rest'},
+        {t:'16:10',title:'叫 GO／Uber 到日本橋髙島屋',note:'約 20 分、約 ¥2,000–3,000（估）；推車收進後車廂',chips:['taxi:約 20 分']},
+        {t:'16:30–17:30',title:'寶可夢中心 TOKYO DX：姪兒視訊採購',note:'日本橋髙島屋 S.C. 東館 5F；台灣時間 15:30–16:30 視訊；17:15 開始排隊結帳，單獨一張收據',must:true},
+        {t:'17:30–18:45',title:'晚餐：鼎泰豐 日本橋店',note:'同在髙島屋 S.C.，走路就到；小籠包、蛋炒飯、清湯好分給寗寗。備案：帝國飯店 特別食堂（本館 8F，有兒童餐盤）、たいめいけん 1F（蛋包飯，走路約 10 分）',type:'meal',must:true},
+        {t:'18:45',title:'叫車回上野',chips:['taxi:約 20 分']},
+        {t:'19:10–19:40',title:'業務超市（飯店旁）',note:'副食品、牛奶、水果、隔日早餐',chips:['walk:飯店旁']},
+        {t:'19:45',title:'回飯店洗澡、早睡',type:'rest'}
       ],
-      rain:{fc:'降雨 40%，影響小',plan:['寶可夢中心從日本橋站 B2 直通，不用出站','業務超市、黑船亭都在飯店旁，撐傘 3 分鐘']}},
+      rain:{fc:'降雨 40%，影響小',plan:['計程車到髙島屋門口，寶可夢中心與晚餐都在館內','業務超市在飯店旁，撐傘 3 分鐘']}},
     { d:'Day 2｜12/14（一）', tab:'12/14', sub:'淺草・隅田川・晴空塔', title:'淺草 → 走 SUMIDA RIVER WALK 過河 → 東京 MIZUMACHI → Solamachi，傍晚市集點燈',
       lede:'一路往東走，不走回頭路：早上淺草寺，步行過隅田川，Mizumachi 吃午餐，下午整段待在晴空塔室內。上野動物園週一休園。',
       items:[
